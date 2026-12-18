@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<h1>Brouillons de mails</h1>
+<p class="tabs">{% for s in statuses %}<a href="/drafts?status={{ s }}">{% if s==status %}<b>{{ s }}</b>{% else %}{{ s }}{% endif %}</a>{% endfor %}</p>
+{% for d in drafts %}
+<div class="card">
+ <div><b>{{ d.organization }}</b> — {{ d.email }} <span class="tag">{{ d.language }}</span> <span class="tag">{{ d.legal_basis }}</span>
+ {% if d.sensitive %}<span class="tag warn">sensible : validation DG</span>{% endif %}</div>
+ <div class="muted">Angle : {{ d.rationale }} · <a href="{{ d.source_url }}" target="_blank" rel="noopener noreferrer">source</a>{% if d.approved_by %} · approuvé par {{ d.approved_by }} le {{ d.approved_at[:16] }}{% endif %}{% if d.sent_at %} · envoyé le {{ d.sent_at[:16] }}{% endif %}{% if d.error %} · erreur : {{ d.error }}{% endif %}</div>
+ {% if d.status in ('brouillon','approuve','echec') %}
+ <form method="post" action="/drafts/{{ d.id }}/review">
+  <label>Objet</label><input name="subject" value="{{ d.subject }}">
+  <label>Message (le pied de page légal et le lien de désinscription sont ajoutés à l'envoi)</label><textarea name="body">{{ d.body }}</textarea>
+  {% if d.sensitive %}<label><input type="checkbox" name="dg" value="1" style="width:auto"> Je valide ce contenu au nom de la Direction Générale</label>{% endif %}
+  <div class="row"><select name="decision"><option value="approuve">Approuver pour envoi</option><option value="brouillon">Enregistrer sans approuver</option><option value="rejete">Rejeter</option></select><button>Enregistrer</button></div>
+ </form>
+ {% else %}<p><b>{{ d.subject }}</b></p><pre>{{ d.body }}</pre>{% endif %}
+</div>
+{% else %}<p class="muted">Aucun brouillon dans cette catégorie.</p>{% endfor %}
+{% endblock %}

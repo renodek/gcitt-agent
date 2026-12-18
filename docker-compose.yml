@@ -1,0 +1,10 @@
+services:
+  gcitt-agent:
+    build: .
+    env_file: .env
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    # Écoute uniquement en local : exposez-le via Caddy/Nginx en HTTPS (voir deploy/Caddyfile).
+    ports:
+      - "127.0.0.1:8000:8000"

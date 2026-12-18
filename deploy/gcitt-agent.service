@@ -1,0 +1,17 @@
+# Variante sans Docker : /etc/systemd/system/gcitt-agent.service
+[Unit]
+Description=GCITT - Agent de prospection (tableau de validation)
+After=network-online.target
+
+[Service]
+User=gcitt
+WorkingDirectory=/opt/gcitt-agent
+EnvironmentFile=/opt/gcitt-agent/.env
+ExecStart=/opt/gcitt-agent/.venv/bin/python -m gcitt_agent serve --host 127.0.0.1 --port 8000
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/gcitt-agent/data /home/gcitt
+
+[Install]
+WantedBy=multi-user.target

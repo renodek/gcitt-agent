@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block content %}
+<h1>Tableau de bord</h1>
+<div class="grid">
+ <div class="card kpi"><b>{{ counts.leads.get('a_examiner',0) }}</b>prospects à examiner</div>
+ <div class="card kpi"><b>{{ counts.leads.get('valide',0) }}</b>prospects validés</div>
+ <div class="card kpi"><b>{{ counts.drafts.get('brouillon',0) }}</b>brouillons à relire</div>
+ <div class="card kpi"><b>{{ counts.drafts.get('approuve',0) }}</b>mails approuvés, prêts à partir</div>
+ <div class="card kpi"><b>{{ counts.sent_today }} / {{ daily_limit }}</b>envois aujourd'hui</div>
+</div>
+<div class="grid">
+<form class="card" method="post" action="/missions/research"><h2>1. Rechercher des prospects</h2>
+ <label>Brief</label><textarea name="brief" style="min-height:110px" required>Associations de la diaspora béninoise en Île-de-France et clubs d'affaires Afrique en Belgique : contacts officiels publiés.</textarea>
+ <label>Nombre visé</label><input type="number" name="target" value="15" min="1" max="100">
+ <button {% if mission %}disabled{% endif %}>Lancer la recherche</button>
+ <p class="muted">Les prospects arrivent au statut « à examiner ». Rien n'est envoyé.</p></form>
+<form class="card" method="post" action="/missions/drafts"><h2>2. Rédiger les mails</h2>
+ <p class="muted">Pour les prospects que vous avez validés et qui n'ont pas encore de brouillon.</p>
+ <label>Nombre maximum</label><input type="number" name="limit" value="10" min="1" max="50">
+ <label>Consignes (facultatif)</label><input name="instructions" placeholder="ex. proposer un webinaire le 15 janvier">
+ <button {% if mission %}disabled{% endif %}>Lancer la rédaction</button></form>
+<form class="card" method="post" action="/drafts/send"><h2>3. Envoyer les mails approuvés</h2>
+ <p class="muted">Seuls les brouillons approuvés, pour des prospects validés avec une base légale, hors liste d'opposition, dans la limite quotidienne.</p>
+ <button onclick="return confirm('Envoyer maintenant tous les mails approuvés ?')">Envoyer les mails approuvés</button></form>
+<form class="card" method="post" action="/suppression"><h2>Liste d'opposition</h2>
+ <label>Adresse à ne plus jamais contacter</label><input type="email" name="email" required>
+ <label>Motif</label><input name="reason" value="demande reçue par téléphone">
+ <button class="alt">Ajouter</button></form>
+</div>
+<h2>Derniers rapports de l'agent</h2>
+{% for r in reports %}<div class="card"><div class="muted">{{ r.created_at }} · {{ r.mission }}{% if r.cost_usd %} · {{ '%.2f'|format(r.cost_usd) }} USD{% endif %}</div><pre>{{ r.body }}</pre></div>
+{% else %}<p class="muted">Aucun rapport pour l'instant.</p>{% endfor %}
+{% endblock %}

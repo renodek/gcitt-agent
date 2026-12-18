@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GCITT — Agent de prospection</title>
+<style>
+:root{--ink:#1d2a33;--muted:#5d6b75;--line:#dfe4e8;--bg:#f6f7f5;--brand:#0f4c3a;--gold:#b08a3e;--warn:#9a3b1c}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:14px 28px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+header strong{font-size:17px;letter-spacing:.02em}header a{color:#e8efe9;text-decoration:none}header a:hover{color:#fff;text-decoration:underline}
+main{max-width:1180px;margin:0 auto;padding:24px 28px}h1{font-size:22px;margin:4px 0 18px}h2{font-size:17px;margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kpi b{display:block;font-size:26px;color:var(--brand)}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+textarea{min-height:200px}button{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer;margin-top:8px}
+button.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}button.danger{background:var(--warn)}
+.tabs a{margin-right:14px}.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#eef2ef}
+.tag.warn{background:#fbe9e2;color:var(--warn)}pre{white-space:pre-wrap;font:inherit;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}.banner{background:#fff7e6;border:1px solid #f0d9a8;padding:10px 14px;border-radius:6px;margin-bottom:16px}
+</style></head><body>
+<header><strong>GCITT BENIN · Agent de prospection</strong>
+<a href="/">Tableau de bord</a><a href="/leads">Prospects</a><a href="/drafts">Brouillons</a><a href="/reports">Rapports</a><a href="/export/mautic.csv">Export Mautic</a></header>
+<main>{% if mission %}<div class="banner">Mission en cours : <b>{{ mission }}</b>. Actualisez la page pour suivre l'avancement.</div>{% endif %}
+{% block content %}{% endblock %}</main></body></html>

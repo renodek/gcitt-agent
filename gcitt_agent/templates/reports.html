@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<h1>Rapports de mission</h1>
+{% for r in reports %}<div class="card"><div class="muted">{{ r.created_at }} · {{ r.mission }}{% if r.cost_usd %} · {{ '%.2f'|format(r.cost_usd) }} USD{% endif %}</div><pre>{{ r.body }}</pre></div>
+{% else %}<p class="muted">Aucun rapport.</p>{% endfor %}
+{% endblock %}

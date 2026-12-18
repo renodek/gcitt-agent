@@ -1,0 +1,4 @@
+# HTTPS automatique (Let's Encrypt). Remplacez le domaine par le vôtre.
+agent.gcitt.com {
+    reverse_proxy 127.0.0.1:8000
+}

@@ -1,0 +1,12 @@
+# Branche l'agent sur le réseau Docker de Paperclip pour joindre le serveur Playwright MCP.
+# Utilisation : docker compose -f docker-compose.yml -f docker-compose.playwright.yml up -d --build
+services:
+  gcitt-agent:
+    networks:
+      - default
+      - paperclip
+
+networks:
+  paperclip:
+    external: true
+    name: ${PAPERCLIP_NETWORK:-paperclip_default}

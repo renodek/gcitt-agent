@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1>Prospects</h1>
+<p class="tabs">{% for s in statuses %}<a href="/leads?status={{ s }}">{% if s==status %}<b>{{ s }}</b>{% else %}{{ s }}{% endif %}</a>{% endfor %}</p>
+{% for l in leads %}
+<div class="card">
+ <div><b>{{ l.organization }}</b>{% if l.first_name or l.last_name %} — {{ l.first_name or '' }} {{ l.last_name or '' }}{% endif %}{% if l.role %}, {{ l.role }}{% endif %}
+  <span class="tag">{{ l.segment }}</span> <span class="tag">score {{ l.score }}</span> <span class="tag">{{ l.country_verified }}</span></div>
+ <div class="muted">Source : <a href="{{ l.source_url }}" target="_blank" rel="noopener noreferrer">{{ l.source_url }}</a> · collecté le {{ l.collected_at[:10] }} · {{ l.method }}</div>
+ <p><b>Score :</b> {{ l.score_reason }}<br><b>Intérêt :</b> {{ l.interest }}<br><b>Base légale suggérée par l'agent :</b> {{ l.suggested_legal_basis }}</p>
+ {% if l.agent_notes %}<pre class="muted">{{ l.agent_notes }}</pre>{% endif %}
+ <form method="post" action="/leads/{{ l.id }}/review" class="row">
+  <div><label>E-mail</label><input name="email" value="{{ l.email or '' }}"></div>
+  <div><label>Base légale (décision Direction)</label><select name="legal_basis">{% for b in legal_bases %}<option {% if b==l.legal_basis %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
+  <div><label>Preuve de consentement (si « consentement »)</label><input name="consent_proof" value="{{ l.consent_proof or '' }}" placeholder="date, canal, portée"></div>
+  <div><label>Décision</label><select name="decision"><option value="valide">Valider</option><option value="rejete">Rejeter</option><option value="a_examiner">Laisser à examiner</option></select>
+  <button>Enregistrer</button></div>
+ </form>
+</div>
+{% else %}<p class="muted">Aucun prospect dans cette catégorie.</p>{% endfor %}
+{% endblock %}
